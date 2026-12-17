@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bank Konten</title>
+<meta name="theme-color" content="#0D1A45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bank Konten">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#0D1A45}
+  body{padding-top:env(safe-area-inset-top)}
+  iframe{display:block;border:0;width:100%;height:100%;background:#F3F6FD}
+  #offline{display:none;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;
+    color:#D6E2F8;font:16px/1.5 Calibri,-apple-system,Roboto,Arial,sans-serif;padding:24px}
+  #offline b{color:#F5B04A;display:block;font-size:20px;margin-bottom:6px}
+  body.off iframe{display:none} body.off #offline{display:flex}
+</style>
+</head>
+<body>
+<!-- Bank Konten tetap berjalan di Google Apps Script; halaman ini hanya bingkai supaya bisa diinstal di HP. -->
+<iframe id="app" title="Bank Konten" allow="clipboard-write"
+  src="https://script.google.com/macros/s/AKfycbzuqFC_u4J5flGWCqLHGoC7vbn3Kbwe_cS122uGBWvLi9t4I2K5x8x5u5FDBxbdKXjf/exec"></iframe>
+<div id="offline"><div><b>Tidak ada internet</b>Bank Konten butuh koneksi. Coba lagi setelah sinyal kembali.</div></div>
+<script>
+  function cek(){ document.body.classList.toggle('off', !navigator.onLine); }
+  addEventListener('online', function(){ cek(); document.getElementById('app').src += ''; });
+  addEventListener('offline', cek); cek();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
